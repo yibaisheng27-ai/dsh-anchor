@@ -1,0 +1,48 @@
+{
+  "name": "dsh-anchor",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "description": "神经元式长期记忆 + 执行护栏：FTS5/PageRank 检索、半衰期遗忘、长短任务分档注入，并在工具执行前拦掉会静默破坏环境的写法。",
+  "exports": {
+    ".": "./index.js",
+    "./contracts": "./lib/contracts.js",
+    "./config": "./lib/config.js",
+    "./runtime": "./lib/runtime.js",
+    "./runtime-state": "./lib/runtime-state.js",
+    "./logger": "./lib/logger.js",
+    "./hooks": "./lib/hooks.js",
+    "./guard": "./lib/guard.js",
+    "./tuning": "./lib/tuning.js",
+    "./task-profile": "./lib/task-profile.js",
+    "./delta-injection": "./lib/delta-injection.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "bin",
+    "scripts",
+    "types",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node bin/check.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# 集体记忆库 · 宿主注入配置
+#
+# 这里只写「必须显式开启」的少数项，其余全部使用代码默认值。
+# 自定义配置请写在 profile 顶层，不要复制下面的 insert 块（会重复 Entry）：
+#
+#   - id: anchor
+#     name: 'dsh-anchor'
+#     config:
+#       dbPath: /your/path/memory.db
+#
+# 配置优先级：这里显式写出的值 > tuning.json 补的空缺 > DSH_MEMORY_DB 环境变量 > 代码默认。
+- insert:
+    - id: anchor
+      name: 'dsh-anchor'
+      config:
+        enabled: true
+        # 认识态标签：只给 L1 常备层打 |record / |hypothesis，避免把推断当事实注入。
+        epistemicLabel:
+          enabled: true
+          layers: [base]
+        # 预算信封：固定开销超过预算时明确拒绝装入，而不是静默截断后报成功。
+        budgetEnvelope:
+          enabled: true
